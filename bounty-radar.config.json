@@ -1,0 +1,277 @@
+{
+  "$schema": "https://raw.githubusercontent.com/owenshuo/open-bounty-radar/main/schema/open-bounty-radar.schema.json",
+  "description": "Explicit-repository radar for public issue-bounty programs - never scans GitHub-wide",
+  "githubTokenEnv": "GITHUB_TOKEN",
+  "statePath": "./reports/radar-state.json",
+  "workspacePath": "./reports/workspace.json",
+  "defaults": {
+    "maxIssuesPerQuery": 15,
+    "includeClosed": false,
+    "linkedPullRequestDetection": "both",
+    "competitionDetails": true,
+    "competitionDetailLimit": 3
+  },
+  "filters": {
+    "minAmount": 0,
+    "excludeKeywords": [],
+    "excludePatterns": [],
+    "excludeLabels": [],
+    "requireBountyAmount": false
+  },
+  "notifications": {
+    "notifyOnFirstRun": false,
+    "rules": {
+      "preset": "high-value-only",
+      "minSeverity": "medium",
+      "actions": [
+        "act-now",
+        "manual-review"
+      ],
+      "minAmount": 0
+    },
+    "telegram": {
+      "enabled": false
+    },
+    "discord": {
+      "enabled": false
+    },
+    "slack": {
+      "enabled": false
+    }
+  },
+  "repositories": [
+    {
+      "owner": "Expensify",
+      "repo": "App",
+      "label": "Expensify App - cash bounties via Upwork for External help-wanted issues, daily human merges",
+      "queries": [
+        "label:\"help wanted\" in:title,body",
+        "label:external in:title,body",
+        "language:typescript label:\"help wanted\"",
+        "\"Actual Result\" in:body label:\"help wanted\""
+      ]
+    },
+    {
+      "owner": "gyroflow",
+      "repo": "gyroflow",
+      "label": "Gyroflow - Algora cash bounties ($500 open #742; $1,000 awarded #825, $500 awarded #44)",
+      "queries": [
+        "label:\"\ud83d\udc8e Bounty\" in:comments",
+        "\"/bounty\" in:comments",
+        "language:rust label:\"\ud83d\udc8e Bounty\""
+      ]
+    },
+    {
+      "owner": "coollabsio",
+      "repo": "coolify",
+      "label": "Coolify - Algora cash bounties, 10+ awarded; #4117 -> PR #6360 merged + $10 award",
+      "queries": [
+        "\"/bounty\" in:comments",
+        "language:typescript \"/bounty\" in:comments",
+        "label:bug \"/bounty\" in:comments"
+      ]
+    },
+    {
+      "owner": "keephq",
+      "repo": "keep",
+      "label": "Keep (YC W23) - Algora bounties, 8 awarded; #4632 -> PR #4721 merged + $75 award",
+      "queries": [
+        "\"/bounty\" in:comments",
+        "language:python \"/bounty\" in:comments",
+        "language:typescript \"/bounty\" in:comments"
+      ]
+    },
+    {
+      "owner": "highlight",
+      "repo": "highlight",
+      "label": "Highlight (YC W23) - Algora bounties, 33 completed; #9250 -> PR #9608 merged + $100 award",
+      "queries": [
+        "\"/bounty\" in:comments",
+        "language:typescript \"/bounty\" in:comments",
+        "label:bug \"/bounty\" in:comments"
+      ]
+    },
+    {
+      "owner": "ethereum",
+      "repo": "go-ethereum",
+      "label": "Ethereum core - bug bounty pays ETH/DAI via Ethereum Foundation",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:go label:bounty"
+      ]
+    },
+    {
+      "owner": "anza-xyz",
+      "repo": "agave",
+      "label": "Solana validator (Firedancer) - Immunefi/Cantina bounties, USDC",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:rust label:bounty",
+        "language:rust label:\"good first issue\""
+      ]
+    },
+    {
+      "owner": "vercel",
+      "repo": "next.js",
+      "label": "Next.js - OSSTrust USDC bounty pool $184K, claimed by maintainers",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "label:\"good first issue\" in:title,body",
+        "language:typescript label:bounty",
+        "language:typescript label:\"good first issue\""
+      ]
+    },
+    {
+      "owner": "tailwindlabs",
+      "repo": "tailwindcss",
+      "label": "Tailwind CSS - OSSTrust USDC bounty pool $102K, claimed",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "label:\"good first issue\" in:title,body",
+        "language:typescript label:bounty",
+        "language:typescript label:\"good first issue\""
+      ]
+    },
+    {
+      "owner": "eslint",
+      "repo": "eslint",
+      "label": "ESLint - OSSTrust USDC bounty pool $91K, claimed",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "label:\"good first issue\" in:title,body",
+        "language:typescript label:bounty",
+        "language:typescript label:\"good first issue\""
+      ]
+    },
+    {
+      "owner": "pnpm",
+      "repo": "pnpm",
+      "label": "pnpm - OSSTrust USDC bounty pool $73K, claimed",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "label:\"good first issue\" in:title,body",
+        "language:typescript label:bounty",
+        "language:typescript label:\"good first issue\""
+      ]
+    },
+    {
+      "owner": "bitcoin",
+      "repo": "bitcoin",
+      "label": "Bitcoin Core - OSSTrust USDC bounty pool $78K, unclaimed",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:cpp label:bounty",
+        "language:c label:bounty"
+      ]
+    },
+    {
+      "owner": "curl",
+      "repo": "curl",
+      "label": "curl - OSSTrust USDC bounty pool $118K, unclaimed, pays via HackerOne",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:c label:bounty"
+      ]
+    },
+    {
+      "owner": "jqlang",
+      "repo": "jq",
+      "label": "jq - OSSTrust USDC bounty pool $52K, claimed",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:c label:bounty"
+      ]
+    },
+    {
+      "owner": "OpenZeppelin",
+      "repo": "openzeppelin-contracts",
+      "label": "Smart contract security - Immunefi/Cantina bounties, pays USDC",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:security in:title,body",
+        "language:solidity label:bounty",
+        "language:solidity label:security"
+      ]
+    },
+    {
+      "owner": "uniswap",
+      "repo": "v4-core",
+      "label": "Uniswap V4 - Immunefi bug bounty, pays USDC/UNI",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:solidity label:bounty",
+        "language:solidity label:security"
+      ]
+    },
+    {
+      "owner": "ethereum-optimism",
+      "repo": "optimism",
+      "label": "Optimism - Immunefi bug bounty, pays OP/USDC",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:go label:bounty",
+        "language:go label:security",
+        "language:solidity label:bounty"
+      ]
+    },
+    {
+      "owner": "OffchainLabs",
+      "repo": "nitro",
+      "label": "Arbitrum Nitro - Immunefi bug bounty, pays ARB/USDC",
+      "queries": [
+        "label:bounty in:title,body",
+        "label:\"help wanted\" in:title,body",
+        "language:go label:bounty",
+        "language:go label:security",
+        "language:solidity label:bounty"
+      ]
+    },
+    {
+      "owner": "tscircuit",
+      "repo": "tscircuit",
+      "label": "tscircuit - Algora 707 completed, $60 paid #1190 (currently 0 open on main)",
+      "queries": ["label:\"💎 Bounty\" in:title,body"]
+    },
+    {
+      "owner": "tscircuit",
+      "repo": "autorouting",
+      "label": "tscircuit/autorouting - Algora #92 $50 open (⚠️ repo ARCHIVED, 9 claim attempts)",
+      "queries": ["label:\"💎 Bounty\" in:title,body"]
+    },
+    {
+      "owner": "tscircuit",
+      "repo": "jlcsearch",
+      "label": "tscircuit/jlcsearch - Algora #92 $75 open (⚠️ 103 claims, $1 label stale)",
+      "queries": ["label:\"💎 Bounty\" in:title,body"]
+    },
+    {
+      "owner": "tscircuit",
+      "repo": "pcb-viewer",
+      "label": "tscircuit/pcb-viewer - Algora #163 $3 open (⚠️ 39 claims)",
+      "queries": ["label:\"💎 Bounty\" in:title,body"]
+    },
+    {
+      "owner": "Dokploy",
+      "repo": "dokploy",
+      "label": "Dokploy 37k★ - Algora #1413 $100 + #416 $50 open (no bounty label, via /bounty comments)",
+      "queries": ["\"/bounty\""]
+    },
+    {
+      "owner": "tenstorrent",
+      "repo": "tt-metal",
+      "label": "Tenstorrent tt-metal 1.6k★ - hardware bounties $1k-$35k, 115 paid, email bounties@tenstorrent.com (fresh, 1-4 claims)",
+      "queries": ["label:bounty in:title,body"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "issue-bounty",
+  "version": "1.0.0",
+  "description": "GitHub Issue Bounty Hunter Workspace — automated discovery, tracking, and AI-assisted solving",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scan": "npx open-bounty-radar scan",
+    "watch": "npx open-bounty-radar watch",
+    "radar": "npx open-bounty-radar radar",
+    "validate": "npx open-bounty-radar validate",
+    "doctor": "npx open-bounty-radar doctor",
+    "dashboard": "open reports/bounty-report.html",
+    "watch-dashboard": "open reports/pr-watch.html",
+    "mcp:taskbounty": "npx taskbounty-mcp-server",
+    "setup:mcp": "bash setup-taskbounty-mcp.sh",
+    "clean": "rm -rf reports/",
+    "preinstall": "echo 'Installing bounty hunter dependencies...'",
+    "postinstall": "echo 'Run npm run validate to verify config'"
+  },
+  "keywords": [
+    "bounty",
+    "github",
+    "open-source",
+    "issue-hunting",
+    "automation",
+    "ai-assisted"
+  ],
+  "author": "dressedinblack5",
+  "license": "MIT",
+  "dependencies": {
+    "open-bounty-radar": "^0.3.0"
+  },
+  "devDependencies": {
+    "taskbounty-mcp-server": "^0.8.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "npm@10.8.0"
+}

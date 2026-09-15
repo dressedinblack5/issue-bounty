@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/owenshuo/open-bounty-radar/main/schema/open-bounty-radar.schema.json",
+  "description": "PR watchlist for tracking submitted bounty PRs - add PRs here after submitting",
+  "githubTokenEnv": "GITHUB_TOKEN",
+  "statePath": "./reports/radar-state.json",
+  "defaults": {
+    "activityLimit": 10
+  },
+  "notifications": {
+    "notifyOnFirstRun": false,
+    "rules": {
+      "minSeverity": "medium",
+      "actions": ["act-now", "fix-ci"]
+    }
+  },
+  "pullRequests": [
+    {
+      "owner": "OWNER",
+      "repo": "REPO",
+      "number": 123,
+      "label": "Replace with your submitted PR (owner/repo#number)"
+    }
+  ]
+}

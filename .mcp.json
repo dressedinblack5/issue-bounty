@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "taskbounty": {
+      "command": "npx",
+      "args": ["taskbounty-mcp-server"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "TASKBOUNTY_CONFIG": "${HOME}/.config/taskbounty/config.json"
+      }
+    }
+  }
+}

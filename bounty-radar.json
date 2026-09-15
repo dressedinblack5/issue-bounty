@@ -1,0 +1,23 @@
+{
+  "scan": {
+    "enabled": true,
+    "config": "./bounty-radar.config.json",
+    "out": "./reports/bounty-report.md",
+    "json": "./reports/bounty-report.json",
+    "html": "./reports/bounty-report.html",
+    "dashboard": "./reports/dashboard.html",
+    "csv": "./reports/bounty-candidates.csv",
+    "jsonl": "./reports/bounty-candidates.jsonl",
+    "actionPlan": "./reports/action-plan.md",
+    "history": "./reports/history.jsonl"
+  },
+  "watch": {
+    "enabled": true,
+    "config": "./bounty-radar.watchlist.json",
+    "out": "./reports/pr-watch.md",
+    "json": "./reports/pr-watch.json",
+    "html": "./reports/pr-watch.html",
+    "watchDashboard": "./reports/watch-dashboard.html",
+    "history": "./reports/history.jsonl"
+  }
+}

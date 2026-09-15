@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Reports (generated)
+reports/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Build artifacts
+dist/
+build/
+*.tsbuildinfo
+
+# Radar state (optional - keep for history)
+# reports/radar-state.json
+# reports/workspace.json
+# reports/history.jsonl
+
+# Local bounty-work clones (separate git repos, never commit)
+Bounty-Hunters/
+# Session/tool artifacts (never commit)
+.omo/
+.codegraph
+.openaxe/
+.codex/
